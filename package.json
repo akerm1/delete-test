@@ -4,12 +4,25 @@
   "description": "A simple calculator built with Electron",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.example.delete-test",
+    "productName": "Delete Test",
+    "publish": {
+      "provider": "github",
+      "owner": "akerm1",
+      "repo": "delete-test"
+    }
   },
   "devDependencies": {
     "electron": "^33.2.0"
   },
   "allowScripts": {
     "electron@33.2.0": true
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
