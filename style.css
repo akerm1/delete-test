@@ -4,6 +4,13 @@
   padding: 0;
 }
 
+.title {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: #8be9fd;
+}
+
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #1e1e2e;

@@ -24,6 +24,7 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow();
 
+  autoUpdater.verifyUpdateCodeSignature = false;
   autoUpdater.checkForUpdatesAndNotify();
 
   app.on('activate', () => {
