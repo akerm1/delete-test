@@ -1,3 +1,5 @@
+document.getElementById('version').textContent = window.calculator.version();
+
 const display = document.getElementById('display');
 
 let current = '0';

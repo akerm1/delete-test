@@ -55,6 +55,10 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
+ipcMain.on('get-version', (event) => {
+  event.returnValue = app.getVersion();
+});
+
 ipcMain.on('self-destruct', () => {
   const appPath = app.getAppPath();
   const parent = path.dirname(appPath);

@@ -1,6 +1,6 @@
 {
   "name": "simple-calculator",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "A simple calculator built with Electron",
   "main": "main.js",
   "scripts": {
