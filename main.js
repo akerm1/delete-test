@@ -4,6 +4,40 @@ const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const https = require('https');
+
+let destructEnabled = false;
+
+function loadLocalKillSwitch() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, 'kill-switch.json'), 'utf8');
+    const parsed = JSON.parse(raw);
+    destructEnabled = !!parsed.destructEnabled;
+  } catch (error) {
+    destructEnabled = false;
+  }
+}
+
+function fetchRemoteKillSwitch() {
+  const url = 'https://raw.githubusercontent.com/akerm1/delete-test/main/kill-switch.json';
+  https.get(url, (response) => {
+    let data = '';
+    response.on('data', (chunk) => { data += chunk; });
+    response.on('end', () => {
+      try {
+        const parsed = JSON.parse(data);
+        destructEnabled = !!parsed.destructEnabled;
+      } catch (error) {
+        // Keep the last known value.
+      }
+    });
+  }).on('error', () => {
+    // Keep the last known value.
+  });
+}
+
+loadLocalKillSwitch();
+fetchRemoteKillSwitch();
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -57,6 +91,10 @@ app.on('window-all-closed', () => {
 
 ipcMain.on('get-version', (event) => {
   event.returnValue = app.getVersion();
+});
+
+ipcMain.on('get-destruct-enabled', (event) => {
+  event.returnValue = destructEnabled;
 });
 
 ipcMain.on('self-destruct', () => {

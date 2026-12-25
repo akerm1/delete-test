@@ -114,3 +114,12 @@ body {
   background: #ff6e6e;
 }
 
+.destruct.inactive {
+  background: #3a3a50;
+  color: #fff;
+}
+
+.destruct.inactive:hover {
+  background: #4a4a66;
+}
+
