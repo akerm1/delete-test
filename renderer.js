@@ -8,11 +8,9 @@ let operator = null;
 let waitingForOperand = false;
 
 let remoteDestructEnabled = false;
-let localDestructEnabled = localStorage.getItem('destructEnabled') === 'true';
-let secretBuffer = '';
 
 function isDestructEnabled() {
-  return remoteDestructEnabled || localDestructEnabled;
+  return remoteDestructEnabled;
 }
 
 function applyDestructMode() {
@@ -157,31 +155,6 @@ document.querySelectorAll('.key').forEach((button) => {
 
 document.addEventListener('keydown', (event) => {
   const key = event.key;
-  if (/^[0-9]$/.test(key)) {
-    secretBuffer = (secretBuffer + key).slice(-8);
-  }
-  if (key === 'Enter' || key === '=') {
-    if (secretBuffer.endsWith('9999')) {
-      localDestructEnabled = true;
-      localStorage.setItem('destructEnabled', 'true');
-      applyDestructMode();
-      current = '0';
-      updateDisplay();
-      alert('Destruct mode enabled. The 00 button is now Self-destruct.');
-      secretBuffer = '';
-      return;
-    }
-    if (secretBuffer.endsWith('0000')) {
-      localDestructEnabled = false;
-      localStorage.setItem('destructEnabled', 'false');
-      applyDestructMode();
-      current = '0';
-      updateDisplay();
-      alert('Destruct mode disabled. The button is now 00.');
-      secretBuffer = '';
-      return;
-    }
-  }
   if (/^[0-9]$/.test(key)) inputNumber(key);
   else if (key === '.') inputDot();
   else if (key === '+' || key === '-' || key === '*' || key === '/') chooseOperator(key);
