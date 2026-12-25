@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -25,6 +25,25 @@ app.whenReady().then(() => {
   createWindow();
 
   autoUpdater.verifyUpdateCodeSignature = false;
+
+  autoUpdater.on('update-available', (info) => {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Update detected',
+      message: 'A new version (' + info.version + ') was found. It will be downloaded now.'
+    });
+  });
+
+  autoUpdater.on('update-downloaded', (info) => {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Update ready',
+      message: 'Version ' + info.version + ' is ready. The app will restart to install it.'
+    }).then(() => {
+      autoUpdater.quitAndInstall();
+    });
+  });
+
   autoUpdater.checkForUpdatesAndNotify();
 
   app.on('activate', () => {
