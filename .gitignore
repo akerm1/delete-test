@@ -1,0 +1,6 @@
+node_modules/
+selfdelete.log
+selfdelete.ps1
+selfdelete.vbs
+selfdelete-result.log
+Calculator.lnk
